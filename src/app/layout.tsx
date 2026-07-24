@@ -1,3 +1,4 @@
+import Footer from "@/components/Footer/Footer";
 import Header from "@/components/Header/Header";
 import ThemeProvider from "@/components/Providers/ThemeProvider";
 import { geistMono, geistSans } from "@/lib/fonts";
@@ -21,7 +22,11 @@ const RootLayout = ({ children }: Readonly<RootLayoutProps>) => {
           enableSystem={false}>
           <Header />
 
-          <main className="mx-auto max-w-7xl px-6 py-3">{children}</main>
+          <main className="mx-auto min-h-dvh max-w-7xl px-6 py-3">
+            {children}
+          </main>
+
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
