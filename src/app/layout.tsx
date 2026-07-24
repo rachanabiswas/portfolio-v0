@@ -1,5 +1,7 @@
-import Footer from "@/components/Footer/Footer";
-import Header from "@/components/Header/Header";
+import Footer from "@/components/Layout/Footer";
+import Header from "@/components/Layout/Header";
+import PageTransition from "@/components/PageTransition";
+import ScrollToTop from "@/components/ScrollToTop";
 import ThemeProvider from "@/components/Providers/ThemeProvider";
 import { geistMono, geistSans } from "@/lib/fonts";
 import { ReactNode } from "react";
@@ -23,10 +25,11 @@ const RootLayout = ({ children }: Readonly<RootLayoutProps>) => {
           <Header />
 
           <main className="mx-auto min-h-[85dvh] max-w-7xl px-6 pt-16 pb-3">
-            {children}
+            <PageTransition>{children}</PageTransition>
           </main>
 
           <Footer />
+          <ScrollToTop />
         </ThemeProvider>
       </body>
     </html>

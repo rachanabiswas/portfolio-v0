@@ -1,10 +1,8 @@
-import { Metadata } from "next";
-import { Code2 } from "lucide-react";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Projects | Rachana Biswas",
-  description: "Projects by Rachana Biswas.",
-};
+import { useInView } from "@/hooks/useInView";
+import { cn } from "@/lib/utils";
+import { Code2 } from "lucide-react";
 
 const projects = [
   {
@@ -38,9 +36,18 @@ const projects = [
 ];
 
 const ProjectsPage = () => {
+  const { ref: headingRef, isVisible: headingVisible } = useInView();
+
   return (
     <section className="space-y-12 py-12">
-      <div className="max-w-3xl space-y-2">
+      <div
+        ref={headingRef}
+        className={cn(
+          "max-w-3xl space-y-2",
+          headingVisible ?
+            "animate-in fade-in slide-in-from-bottom-6 duration-700"
+          : "opacity-0",
+        )}>
         <h1 className="text-4xl font-bold tracking-tight">Projects</h1>
         <p className="text-muted-foreground">
           Things I&apos;ve built while learning and exploring.
@@ -48,37 +55,59 @@ const ProjectsPage = () => {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
-          <article
+        {projects.map((project, i) => (
+          <ProjectCard
             key={project.title}
-            className="group hover:bg-accent/50 flex flex-col rounded-lg border p-5 transition-colors">
-            <h2 className="font-semibold tracking-tight">{project.title}</h2>
-            <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
-              {project.description}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-muted-foreground inline-flex rounded-md border px-2 py-0.5 text-xs">
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <div className="mt-4 flex gap-3">
-              <a
-                href={project.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors">
-                <Code2 size={16} />
-                Code
-              </a>
-            </div>
-          </article>
+            project={project}
+            index={i}
+          />
         ))}
       </div>
     </section>
+  );
+};
+
+type ProjectCardProps = {
+  project: (typeof projects)[number];
+  index: number;
+};
+
+const ProjectCard = ({ project, index }: ProjectCardProps) => {
+  const { ref, isVisible } = useInView();
+
+  return (
+    <article
+      ref={ref}
+      className={cn(
+        "group hover:bg-accent/50 flex flex-col rounded-lg border p-5 transition-colors",
+        isVisible ?
+          `animate-in fade-in slide-in-from-bottom-6 duration-700 delay-${(index + 1) * 100}`
+        : "opacity-0",
+      )}>
+      <h2 className="font-semibold tracking-tight">{project.title}</h2>
+      <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
+        {project.description}
+      </p>
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {project.tags.map((tag) => (
+          <span
+            key={tag}
+            className="text-muted-foreground inline-flex rounded-md border px-2 py-0.5 text-xs">
+            {tag}
+          </span>
+        ))}
+      </div>
+      <div className="mt-4 flex gap-3">
+        <a
+          href={project.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors">
+          <Code2 size={16} />
+          Code
+        </a>
+      </div>
+    </article>
   );
 };
 

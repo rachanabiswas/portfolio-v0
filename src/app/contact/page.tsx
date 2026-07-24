@@ -1,16 +1,23 @@
-import { Metadata } from "next";
+"use client";
+
+import { useInView } from "@/hooks/useInView";
+import { cn } from "@/lib/utils";
 import { Code2, Mail } from "lucide-react";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Contact | Rachana Biswas",
-  description: "Get in touch with Rachana Biswas.",
-};
-
 const ContactPage = () => {
+  const { ref, isVisible } = useInView();
+
   return (
     <section className="grid min-h-[60dvh] place-items-center py-12">
-      <div className="max-w-md space-y-6 text-center">
+      <div
+        ref={ref}
+        className={cn(
+          "max-w-md space-y-6 text-center",
+          isVisible ?
+            "animate-in fade-in slide-in-from-bottom-8 duration-700"
+          : "opacity-0",
+        )}>
         <h1 className="text-4xl font-bold tracking-tight">Get in Touch</h1>
         <p className="text-muted-foreground">
           Find me on these platforms. I&apos;m always open to connecting with
@@ -47,7 +54,7 @@ const ContactPage = () => {
           </Link>
 
           <Link
-            href="mailto:rachana@example.com"
+            href="mailto:ms.rachanabiswas@gmail.com"
             target="_blank"
             rel="noopener noreferrer"
             className="text-muted-foreground hover:text-foreground inline-flex flex-col items-center gap-2 transition-colors"

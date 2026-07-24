@@ -1,16 +1,20 @@
-import { Metadata } from "next";
+"use client";
+
+import { useInView } from "@/hooks/useInView";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Rachana Biswas | Fullstack Developer",
-  description:
-    "Fullstack software engineering learner building modern web applications.",
-};
-
 const HomePage = () => {
+  const { ref, isVisible } = useInView();
+
   return (
     <section className="grid min-h-[75dvh] place-items-center">
-      <div className="max-w-2xl space-y-6 text-center">
+      <div
+        ref={ref}
+        className={`max-w-2xl space-y-6 text-center ${
+          isVisible ?
+            "animate-in fade-in slide-in-from-bottom-8 duration-700"
+          : "opacity-0"
+        }`}>
         <h1 className="text-5xl font-bold tracking-tight sm:text-6xl">
           Rachana Biswas
         </h1>

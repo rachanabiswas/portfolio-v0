@@ -3,6 +3,7 @@
 import ThemeToggleButton from "@/components/ThemeToggleButton";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const navLinks = [
@@ -14,6 +15,10 @@ const navLinks = [
 
 const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
     <header
@@ -28,7 +33,12 @@ const Header = () => {
           {navLinks.map(({ href, label }) => (
             <Link
               key={href}
-              href={href}>
+              href={href}
+              className={
+                isActive(href) ?
+                  "font-medium underline underline-offset-4"
+                : "text-muted-foreground"
+              }>
               {label}
             </Link>
           ))}
@@ -51,6 +61,11 @@ const Header = () => {
             <Link
               key={href}
               href={href}
+              className={
+                isActive(href) ?
+                  "font-medium underline underline-offset-4"
+                : "text-muted-foreground"
+              }
               onClick={() => setMobileOpen(false)}>
               {label}
             </Link>

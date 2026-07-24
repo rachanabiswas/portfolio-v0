@@ -1,32 +1,51 @@
-import { Metadata } from "next";
+﻿"use client";
+
+import { useInView } from "@/hooks/useInView";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "About | Rachana Biswas",
-  description: "About Rachana Biswas — fullstack software engineering learner.",
+type Skill = {
+  name: string;
+  category: "language" | "frontend" | "backend" | "tool";
 };
 
-const skills = [
-  "TypeScript",
-  "JavaScript",
-  "React",
-  "Next.js",
-  "Node.js",
-  "Tailwind CSS",
-  "PostgreSQL",
-  "Git",
-  "Python",
-  "REST APIs",
+const skills: Skill[] = [
+  { name: "TypeScript", category: "language" },
+  { name: "JavaScript", category: "language" },
+  { name: "Python", category: "language" },
+  { name: "React", category: "frontend" },
+  { name: "Next.js", category: "frontend" },
+  { name: "Tailwind CSS", category: "frontend" },
+  { name: "Node.js", category: "backend" },
+  { name: "PostgreSQL", category: "backend" },
+  { name: "REST APIs", category: "backend" },
+  { name: "Git", category: "tool" },
 ];
 
+const borderColor: Record<Skill["category"], string> = {
+  language: "border-blue-500/30 hover:border-blue-500/60",
+  frontend: "border-fuchsia-500/30 hover:border-fuchsia-500/60",
+  backend: "border-emerald-500/30 hover:border-emerald-500/60",
+  tool: "border-amber-500/30 hover:border-amber-500/60",
+};
+
 const AboutPage = () => {
+  const { ref: headingRef, isVisible: headingVisible } = useInView();
+  const { ref: skillsRef, isVisible: skillsVisible } = useInView();
+
   return (
     <section className="space-y-12 py-12">
-      <div className="max-w-3xl space-y-4">
+      <div
+        ref={headingRef}
+        className={cn(
+          "max-w-3xl space-y-4",
+          headingVisible ?
+            "animate-in fade-in slide-in-from-bottom-6 duration-700"
+          : "opacity-0",
+        )}>
         <h1 className="text-4xl font-bold tracking-tight">About Me</h1>
         <div className="text-muted-foreground space-y-3 leading-relaxed">
           <p>
-            Hey, I&apos;m Rachana Biswas — a fullstack software engineering
+            Hey, I&apos;m Rachana Biswas - a fullstack software engineering
             learner passionate about building modern, accessible web
             applications. I&apos;m currently deepening my skills across the
             stack, from crafting clean UIs with React and Next.js to designing
@@ -46,19 +65,26 @@ const AboutPage = () => {
         </div>
       </div>
 
-      <div className="space-y-4">
+      <div
+        ref={skillsRef}
+        className={cn(
+          "space-y-4",
+          skillsVisible ?
+            "animate-in fade-in slide-in-from-bottom-6 delay-300 duration-700"
+          : "opacity-0",
+        )}>
         <h2 className="text-2xl font-semibold tracking-tight">
           Skills & Technologies
         </h2>
         <div className="flex flex-wrap gap-2">
           {skills.map((skill) => (
             <span
-              key={skill}
+              key={skill.name}
               className={cn(
-                "border-input inline-flex items-center rounded-md border px-3 py-1.5 text-sm",
-                "hover:bg-accent hover:text-accent-foreground transition-colors",
+                "inline-flex items-center rounded-md border px-3 py-1.5 text-sm transition-colors",
+                borderColor[skill.category],
               )}>
-              {skill}
+              {skill.name}
             </span>
           ))}
         </div>
