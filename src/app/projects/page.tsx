@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { ExternalLink, Code2 } from "lucide-react";
+import { Code2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Projects | Rachana Biswas",
@@ -8,27 +8,32 @@ export const metadata: Metadata = {
 
 const projects = [
   {
-    title: "Task Manager",
+    title: "listly",
     description:
-      "A fullstack task management app with user authentication, CRUD operations, and a clean dashboard interface built with React and Node.js.",
-    tags: ["React", "Node.js", "PostgreSQL", "TypeScript"],
-    repo: "https://github.com/rachanabiswas/task-manager",
-    demo: "https://task-manager.example.com",
+      "A task management app with user authentication, task CRUD, priority levels, due dates, and reminders. Built with Better Auth for auth and Prisma with SQLite.",
+    tags: [
+      "Next.js",
+      "Prisma",
+      "SQLite",
+      "Better Auth",
+      "Tailwind CSS",
+      "TypeScript",
+    ],
+    repo: "https://github.com/rachanabiswas/listly",
   },
   {
-    title: "Weather Dashboard",
+    title: "file-crud-relation",
     description:
-      "Real-time weather dashboard that fetches data from a public API and displays forecasts with interactive charts and location-based search.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "REST API"],
-    repo: "https://github.com/rachanabiswas/weather-dashboard",
+      "A student-teacher management system showcasing one-to-many database relations. Teachers can have multiple students with full CRUD for both entities.",
+    tags: ["Next.js", "Prisma", "SQLite", "Tailwind CSS", "TypeScript"],
+    repo: "https://github.com/rachanabiswas/file-crud-relation",
   },
   {
-    title: "E-Commerce Storefront",
+    title: "user-crud-app",
     description:
-      "A minimal e-commerce frontend with product listing, cart functionality, and a responsive layout — focused on performance and accessibility.",
-    tags: ["React", "TypeScript", "CSS Modules", "Context API"],
-    repo: "https://github.com/rachanabiswas/ecom-storefront",
-    demo: "https://ecom-storefront.example.com",
+      "A user management app with full CRUD operations. Create, read, update, and delete user records with fields for name, email, gender, and phone.",
+    tags: ["Next.js", "Prisma", "SQLite", "Tailwind CSS", "TypeScript"],
+    repo: "https://github.com/rachanabiswas/user-crud-app",
   },
 ];
 
@@ -69,16 +74,6 @@ const ProjectsPage = () => {
                 <Code2 size={16} />
                 Code
               </a>
-              {project.demo && (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors">
-                  <ExternalLink size={16} />
-                  Demo
-                </a>
-              )}
             </div>
           </article>
         ))}

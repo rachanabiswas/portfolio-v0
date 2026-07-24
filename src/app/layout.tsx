@@ -22,7 +22,7 @@ const RootLayout = ({ children }: Readonly<RootLayoutProps>) => {
           enableSystem={false}>
           <Header />
 
-          <main className="mx-auto min-h-dvh max-w-7xl px-6 py-3">
+          <main className="mx-auto min-h-[85dvh] max-w-7xl px-6 pt-16 pb-3">
             {children}
           </main>
 

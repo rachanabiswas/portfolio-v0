@@ -1,24 +1,30 @@
+"use client";
+
+import ThemeToggleButton from "@/components/ThemeToggleButton";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import ThemeToggleButton from "../ThemeToggleButton";
+import { useState } from "react";
 
 const navLinks = [
-  { href: "/" as const, label: "Home" },
-  { href: "/about" as const, label: "About" },
-  { href: "/projects" as const, label: "Projects" },
-  { href: "/contact" as const, label: "Contact" },
-];
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "/contact", label: "Contact" },
+] as const;
 
 const Header = () => {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
     <header
-      className="fixed right-0 left-0 border-b shadow"
+      className="bg-background/70 fixed inset-x-0 z-50 border-b shadow backdrop-blur-xl"
       aria-label="app-header">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
         <Link href={"/"}>
-          <h1 className="text-2xl font-semibold">Rachana Biswas</h1>
+          <h1 className="text-2xl font-semibold">RB.</h1>
         </Link>
 
-        <nav className="flex items-center gap-6">
+        <nav className="hidden items-center gap-6 sm:flex">
           {navLinks.map(({ href, label }) => (
             <Link
               key={href}
@@ -28,7 +34,30 @@ const Header = () => {
           ))}
           <ThemeToggleButton />
         </nav>
+
+        <button
+          className="flex sm:hidden"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}>
+          {mobileOpen ?
+            <X size={24} />
+          : <Menu size={24} />}
+        </button>
       </div>
+
+      {mobileOpen && (
+        <nav className="bg-background/70 flex flex-col items-center gap-4 border-t px-6 py-4 backdrop-blur-xl sm:hidden">
+          {navLinks.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={() => setMobileOpen(false)}>
+              {label}
+            </Link>
+          ))}
+          <ThemeToggleButton />
+        </nav>
+      )}
     </header>
   );
 };

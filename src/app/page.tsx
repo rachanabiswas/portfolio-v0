@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const HomePage = () => {
   return (
-    <section className="grid min-h-[80dvh] place-items-center">
+    <section className="grid min-h-[75dvh] place-items-center">
       <div className="max-w-2xl space-y-6 text-center">
         <h1 className="text-5xl font-bold tracking-tight sm:text-6xl">
           Rachana Biswas
