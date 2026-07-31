@@ -1,8 +1,9 @@
-import { MetadataRoute } from "next";
+import { siteConfig } from "@/lib/site";
+import type { MetadataRoute } from "next";
 
 const robots = (): MetadataRoute.Robots => ({
   rules: { userAgent: "*", allow: "/" },
-  sitemap: "https://rachanabiswas.dev/sitemap.xml",
+  sitemap: `${siteConfig.url}/sitemap.xml`,
 });
 
 export default robots;
