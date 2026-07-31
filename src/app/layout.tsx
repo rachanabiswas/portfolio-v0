@@ -1,13 +1,39 @@
 import Footer from "@/components/Layout/Footer";
 import Header from "@/components/Layout/Header";
 import PageTransition from "@/components/PageTransition";
-import ScrollToTop from "@/components/ScrollToTop";
 import ThemeProvider from "@/components/Providers/ThemeProvider";
+import ScrollToTop from "@/components/ScrollToTop";
 import { geistMono, geistSans } from "@/lib/fonts";
 import { siteConfig } from "@/lib/site";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ReactNode } from "react";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#161616" },
+  ],
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      description: siteConfig.description,
+    },
+    {
+      "@type": "Person",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      email: siteConfig.email,
+      sameAs: [siteConfig.github, siteConfig.linkedin],
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -54,6 +80,10 @@ const RootLayout = ({ children }: Readonly<RootLayoutProps>) => {
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       suppressHydrationWarning>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ThemeProvider
           attribute={"class"}
           defaultTheme="dark"

@@ -1,65 +1,76 @@
 "use client";
 
+import { Badge } from "@/components/shadcnui/badge";
+import { Button } from "@/components/shadcnui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/shadcnui/card";
 import { useInView } from "@/hooks/useInView";
+import { projects, type Project, type ProjectStats } from "@/lib/projects";
 import { cn } from "@/lib/utils";
-import { Code2 } from "lucide-react";
+import { Code2, ExternalLink, Star } from "lucide-react";
+import { useState } from "react";
 
-const projects = [
-  {
-    title: "listly",
-    description:
-      "A task management app with user authentication, task CRUD, priority levels, due dates, and reminders. Built with Better Auth for auth and Prisma with SQLite.",
-    tags: [
-      "Next.js",
-      "Prisma",
-      "SQLite",
-      "Better Auth",
-      "Tailwind CSS",
-      "TypeScript",
-    ],
-    repo: "https://github.com/rachanabiswas/listly",
-  },
-  {
-    title: "file-crud-relation",
-    description:
-      "A student-teacher management system showcasing one-to-many database relations. Teachers can have multiple students with full CRUD for both entities.",
-    tags: ["Next.js", "Prisma", "SQLite", "Tailwind CSS", "TypeScript"],
-    repo: "https://github.com/rachanabiswas/file-crud-relation",
-  },
-  {
-    title: "user-crud-app",
-    description:
-      "A user management app with full CRUD operations. Create, read, update, and delete user records with fields for name, email, gender, and phone.",
-    tags: ["Next.js", "Prisma", "SQLite", "Tailwind CSS", "TypeScript"],
-    repo: "https://github.com/rachanabiswas/user-crud-app",
-  },
+const allTags = [
+  "All",
+  ...Array.from(new Set(projects.flatMap((project) => project.tags))),
 ];
 
-const ProjectsContent = () => {
+type ProjectsContentProps = {
+  stars: ProjectStats;
+};
+
+const ProjectsContent = ({ stars }: ProjectsContentProps) => {
   const { ref: headingRef, isVisible: headingVisible } = useInView();
+  const [activeTag, setActiveTag] = useState("All");
+
+  const filteredProjects =
+    activeTag === "All" ? projects : (
+      projects.filter((project) => project.tags.includes(activeTag))
+    );
 
   return (
     <section className="space-y-12 py-12">
       <div
         ref={headingRef}
         className={cn(
-          "max-w-3xl space-y-2",
+          "max-w-3xl space-y-6",
           headingVisible ?
             "animate-in fade-in slide-in-from-bottom-6 duration-700"
           : "opacity-0",
         )}>
-        <h1 className="text-4xl font-bold tracking-tight">Projects</h1>
-        <p className="text-muted-foreground">
-          Things I&apos;ve built while learning and exploring.
-        </p>
+        <div className="space-y-2">
+          <h1 className="text-4xl font-bold tracking-tight">Projects</h1>
+          <p className="text-muted-foreground">
+            Things I&apos;ve built while learning and exploring.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {allTags.map((tag) => (
+            <Button
+              key={tag}
+              size="sm"
+              variant={activeTag === tag ? "default" : "outline"}
+              onClick={() => setActiveTag(tag)}>
+              {tag}
+            </Button>
+          ))}
+        </div>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, i) => (
+        {filteredProjects.map((project, index) => (
           <ProjectCard
             key={project.title}
             project={project}
-            index={i}
+            index={index}
+            stars={stars}
           />
         ))}
       </div>
@@ -68,40 +79,47 @@ const ProjectsContent = () => {
 };
 
 type ProjectCardProps = {
-  project: (typeof projects)[number];
+  project: Project;
   index: number;
+  stars: ProjectStats;
 };
 
-const ProjectCard = ({ project, index }: ProjectCardProps) => {
+const ProjectCard = ({ project, index, stars }: ProjectCardProps) => {
   const { ref, isVisible } = useInView();
+  const starCount = stars[project.repo];
 
   return (
-    <article
+    <Card
       ref={ref}
       style={{
         animationDelay: `${(index + 1) * 100}ms`,
         animationFillMode: "backwards",
       }}
       className={cn(
-        "group hover:bg-accent/50 flex flex-col rounded-lg border p-5 transition-colors",
+        "group hover:ring-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg",
         isVisible ?
           "animate-in fade-in slide-in-from-bottom-6 duration-700"
         : "opacity-0",
       )}>
-      <h2 className="font-semibold tracking-tight">{project.title}</h2>
-      <p className="text-muted-foreground mt-2 flex-1 text-sm leading-relaxed">
-        {project.description}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-1.5">
+      <CardHeader>
+        <div className="flex items-center justify-between gap-2">
+          <CardTitle>{project.title}</CardTitle>
+          {project.featured && <Badge>Featured</Badge>}
+        </div>
+        <CardDescription>{project.description}</CardDescription>
+      </CardHeader>
+
+      <CardContent className="flex flex-wrap gap-1.5">
         {project.tags.map((tag) => (
-          <span
+          <Badge
             key={tag}
-            className="text-muted-foreground inline-flex rounded-md border px-2 py-0.5 text-xs">
+            variant="outline">
             {tag}
-          </span>
+          </Badge>
         ))}
-      </div>
-      <div className="mt-4 flex gap-3">
+      </CardContent>
+
+      <CardFooter className="gap-4">
         <a
           href={project.repo}
           target="_blank"
@@ -110,8 +128,27 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
           <Code2 size={16} />
           Code
         </a>
-      </div>
-    </article>
+        {project.live && (
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground hover:text-primary inline-flex items-center gap-1 text-sm transition-colors">
+            <ExternalLink size={16} />
+            Live Demo
+          </a>
+        )}
+        {starCount != null && (
+          <span className="text-muted-foreground ml-auto inline-flex items-center gap-1 text-xs">
+            <Star
+              size={13}
+              className="fill-current"
+            />
+            {starCount}
+          </span>
+        )}
+      </CardFooter>
+    </Card>
   );
 };
 

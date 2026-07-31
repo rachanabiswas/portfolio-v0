@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/shadcnui/button";
 import { MoonStar, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
@@ -7,19 +8,19 @@ const ThemeToggleButton = () => {
   const { theme, setTheme } = useTheme();
 
   return (
-    <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="flex cursor-pointer items-center">
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
       <Sun
-        size={28}
-        className="-rotate-90 opacity-100 transition-all duration-300 dark:rotate-0 dark:opacity-0"
+        size={16}
+        className="dark:hidden"
       />
-
       <MoonStar
-        size={28}
-        className="absolute -rotate-90 opacity-0 transition-all duration-300 dark:rotate-0 dark:opacity-100"
+        size={16}
+        className="hidden dark:block"
       />
-    </button>
+    </Button>
   );
 };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import ThemeToggleButton from "@/components/ThemeToggleButton";
+import { Button } from "@/components/shadcnui/button";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -36,8 +37,8 @@ const Header = () => {
               href={href}
               className={
                 isActive(href) ?
-                  "font-medium underline underline-offset-4"
-                : "text-muted-foreground"
+                  "text-primary font-medium underline underline-offset-4"
+                : "text-muted-foreground hover:text-foreground transition-colors"
               }>
               {label}
             </Link>
@@ -45,14 +46,16 @@ const Header = () => {
           <ThemeToggleButton />
         </nav>
 
-        <button
-          className="flex sm:hidden"
+        <Button
+          variant="ghost"
+          size="icon"
+          className="sm:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}>
           {mobileOpen ?
-            <X size={24} />
-          : <Menu size={24} />}
-        </button>
+            <X />
+          : <Menu />}
+        </Button>
       </div>
 
       {mobileOpen && (
@@ -63,7 +66,7 @@ const Header = () => {
               href={href}
               className={
                 isActive(href) ?
-                  "font-medium underline underline-offset-4"
+                  "text-primary font-medium underline underline-offset-4"
                 : "text-muted-foreground"
               }
               onClick={() => setMobileOpen(false)}>
