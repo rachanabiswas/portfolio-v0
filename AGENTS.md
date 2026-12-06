@@ -1,5 +1,15 @@
 ﻿# portfolio-v0 - Agent instructions
 
+## Owner context
+
+- **Owner:** Rachana Biswas, a female software engineer based in Kolkata, India.
+- **Role framing:** Fullstack software engineer, learning in public.
+- **Pronouns:** Use she/her in site copy.
+- **Location:** Kolkata, India. Use IST for any local time display.
+- **Voice:** Confident, warm, plain-spoken. Write in first person on the site.
+- **Design stance:** Avoid gendered defaults such as pink or rose palettes and floral motifs unless a concept specifically earns them. Let the work, the city, and the engineering practice shape the identity.
+- **Accuracy:** Do not invent employers, years of experience, credentials, or personal details. The city is a reference, not a costume.
+
 ## Stack
 
 - **Next.js 16** (App Router, `typedRoutes: true` - type-safe Link hrefs)
@@ -21,6 +31,16 @@ bunx shadcn add <item>  # add shadcn component (or npx)
 
 No test framework is configured.
 
+## Preview workflow
+
+- Three complete portfolio variants live at `/preview-one`, `/preview-two`, and `/preview-three`.
+- Each preview has Home, About, Projects, and Contact pages plus its own layout, navigation, and footer.
+- Preview routes export `robots: { index: false, follow: false }` and are excluded from the sitemap.
+- Preview variants use prefixed design tokens (`--p1-*`, `--p2-*`, `--p3-*`) scoped to their wrapper. Do not use the site's shadcn semantic tokens inside previews.
+- Each preview has a fixed theme that belongs to its concept. The chosen design can add a theme toggle later if requested.
+- After the winning variant is chosen, promote it to the main routes and remove the other previews after confirmation.
+- The detailed redesign plan lives in `redesign_plan.md`.
+
 ## Code conventions
 
 - **`cn()`** from `@/lib/utils` - always use for conditional classes (`clsx` + `tailwind-merge`)
@@ -34,6 +54,8 @@ No test framework is configured.
 - **Icons** via `lucide-react`
 - **Dark mode** via `next-themes` with `attribute="class"`, `defaultTheme="dark"`, `enableSystem={false}`
 - **CSS import order** in `globals.css`: `tailwindcss` → `tw-animate-css` → `shadcn/tailwind.css`
+- **Shared content** lives in `src/lib/content.ts` - do not duplicate or invent facts across previews
+- **No stock photos or fake portraits** - use typography, color, and layout instead
 - **Do not use em dashes** (`--`, U+2014) anywhere in the project - use regular hyphens instead
 
 ## Packages note
@@ -45,23 +67,33 @@ No test framework is configured.
 
 ```
 src/
-├── app/           # App Router pages (/, /about, /projects, /contact)
-│   ├── layout.tsx # Root layout: Header, PageTransition wrapper, Footer, ScrollToTop
-│   ├── page.tsx   # Home (hero)
-│   ├── globals.css# Tailwind v4 + shadcn theme tokens + dark vars
-│   ├── robots.ts  # Allow all, sitemap link
-│   └── sitemap.ts # All 4 routes
+├── app/
+│   ├── layout.tsx      # Minimal root shell: html, body, metadata, JSON-LD
+│   ├── (site)/         # Current site: /, /about, /projects, /contact
+│   │   └── layout.tsx  # ThemeProvider, Header, main, Footer, ScrollToTop
+│   ├── (previews)/     # Shared preview shell and PreviewBar
+│   │   ├── preview-one/
+│   │   ├── preview-two/
+│   │   └── preview-three/
+│   ├── globals.css     # Tailwind v4, site tokens, preview token sets
+│   ├── robots.ts       # Allow all, sitemap link
+│   └── sitemap.ts      # Main routes only; previews excluded
 ├── components/
-│   ├── Layout/       # Header.tsx, Footer.tsx
-│   ├── Providers/    # ThemeProvider.tsx
-│   ├── shadcnui/     # Installed shadcn components (empty currently)
+│   ├── Layout/         # Header.tsx, Footer.tsx
+│   ├── Providers/      # ThemeProvider.tsx
+│   ├── previews/       # Variant components and shared PreviewBar
+│   ├── shadcnui/       # Installed shadcn components
 │   ├── PageTransition.tsx
 │   └── ScrollToTop.tsx
 ├── hooks/
-│   └── useInView.ts  # Intersection Observer hook (once by default)
+│   └── useInView.ts    # Intersection Observer hook (once by default)
 └── lib/
-    ├── fonts.ts      # Geist Sans + Geist Mono (next/font/google)
-    └── utils.ts      # cn() utility
+    ├── content.ts      # Shared facts for all variants
+    ├── fonts.ts        # Site and preview font loaders
+    ├── github.ts       # Shared GitHub stats fetch
+    ├── projects.ts     # Project data
+    ├── site.ts         # Site metadata and links
+    └── utils.ts        # cn() utility
 ```
 
 ## Git

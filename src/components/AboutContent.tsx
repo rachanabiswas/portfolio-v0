@@ -1,38 +1,10 @@
 "use client";
 
-import { Badge } from "@/components/shadcnui/badge";
+import SkillsMarquee from "@/components/SkillsMarquee";
 import { Card, CardContent } from "@/components/shadcnui/card";
 import { useInView } from "@/hooks/useInView";
 import { cn } from "@/lib/utils";
 import { BrainCircuit, Monitor, Server } from "lucide-react";
-
-type Skill = {
-  name: string;
-  category: "language" | "frontend" | "backend" | "tool";
-};
-
-const skills: Skill[] = [
-  { name: "TypeScript", category: "language" },
-  { name: "JavaScript", category: "language" },
-  { name: "Python", category: "language" },
-  { name: "React", category: "frontend" },
-  { name: "Next.js", category: "frontend" },
-  { name: "Tailwind CSS", category: "frontend" },
-  { name: "Node.js", category: "backend" },
-  { name: "PostgreSQL", category: "backend" },
-  { name: "REST APIs", category: "backend" },
-  { name: "Git", category: "tool" },
-];
-
-const badgeColor: Record<Skill["category"], string> = {
-  language:
-    "border-blue-500/40 text-blue-600 hover:bg-blue-500/10 dark:text-blue-400",
-  frontend:
-    "border-fuchsia-500/40 text-fuchsia-600 hover:bg-fuchsia-500/10 dark:text-fuchsia-400",
-  backend:
-    "border-emerald-500/40 text-emerald-600 hover:bg-emerald-500/10 dark:text-emerald-400",
-  tool: "border-amber-500/40 text-amber-600 hover:bg-amber-500/10 dark:text-amber-400",
-};
 
 const focusAreas = [
   {
@@ -57,7 +29,6 @@ const focusAreas = [
 
 const AboutContent = () => {
   const { ref: headingRef, isVisible: headingVisible } = useInView();
-  const { ref: skillsRef, isVisible: skillsVisible } = useInView();
   const { ref: focusRef, isVisible: focusVisible } = useInView();
 
   return (
@@ -93,28 +64,7 @@ const AboutContent = () => {
         </div>
       </div>
 
-      <div
-        ref={skillsRef}
-        className={cn(
-          "space-y-4",
-          skillsVisible ?
-            "animate-in fade-in slide-in-from-bottom-6 delay-300 duration-700"
-          : "opacity-0",
-        )}>
-        <h2 className="text-2xl font-semibold tracking-tight">
-          Skills & Technologies
-        </h2>
-        <div className="flex flex-wrap gap-2">
-          {skills.map((skill) => (
-            <Badge
-              key={skill.name}
-              variant="outline"
-              className={badgeColor[skill.category]}>
-              {skill.name}
-            </Badge>
-          ))}
-        </div>
-      </div>
+      <SkillsMarquee />
 
       <div
         ref={focusRef}
